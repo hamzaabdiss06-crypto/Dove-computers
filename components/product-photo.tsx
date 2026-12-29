@@ -2,7 +2,11 @@ import Image from "next/image";
 import type { Product } from "@/lib/products";
 import { cn } from "@/lib/cn";
 
-/** Product photograph. Every listing has an image — no placeholder panels. */
+/**
+ * Product photograph. Every listing has an image — no placeholder panels.
+ * Optimised photos are only a few KB each, so they load eagerly: a catalogue
+ * card must never sit as an empty grey box waiting for an intersection.
+ */
 export function ProductPhoto({
   product,
   priority = false,
@@ -20,6 +24,7 @@ export function ProductPhoto({
       alt={product.imageAlt}
       fill
       priority={priority}
+      loading="eager"
       sizes={sizes}
       className={cn("object-cover", className)}
     />
